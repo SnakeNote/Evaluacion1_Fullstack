@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets\images\LogoTitle.png">
+    <title>Pastelería Mil Sabores - Iniciar Sesión</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-fondo-principal: #FFF5E1;
+            --color-rosa-suave: #FFC0CB;
+            --color-chocolate: #8B4513;
+            --color-texto-principal: #5D4037;
+            --color-texto-secundario: #B0BEC5;
+        }
+
+        body {
+            background-color: var(--color-fondo-principal) !important;
+            font-family: 'Lato', sans-serif;
+            color: var(--color-texto-principal);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Pacifico', cursive;
+            color: var(--color-chocolate);
+        }
+
+        .navbar {
+            background-color: white !important;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            border: none;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+        }
+
+        .navbar-brand img {
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover img {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .textoCuerpo {
+            color: var(--color-chocolate);
+            font-family: 'Lato', sans-serif;
+        }
+
+        .botones {
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+            color: white;
+            font-family: 'Pacifico', cursive;
+            font-weight: 400;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            border: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            padding: 8px 20px;
+        }
+
+        .botones:hover {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .iconos {
+            color: var(--color-texto-principal);
+            font-size: 28px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .iconos:hover {
+            color: var(--color-chocolate);
+            transform: translateY(-2px);
+        }
+
+        .dropdown-hover {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            min-width: 180px;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.15);
+            border-radius: 12px;
+            z-index: 1000;
+            border: 2px solid var(--color-rosa-suave);
+            margin-top: 8px;
+            overflow: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+
+        .dropdown-content a {
+            color: var(--color-texto-principal);
+            padding: 15px 20px;
+            text-decoration: none;
+            display: block;
+            font-family: 'Lato', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background: linear-gradient(135deg, var(--color-rosa-suave), rgba(255, 192, 203, 0.3));
+            color: var(--color-chocolate);
+            transform: translateX(5px);
+        }
+
+        .dropdown-hover:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-hover:hover .dropdown-content,
+        .dropdown-content:hover {
+            display: block;
+        }
+
+        .dropdown-hover::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 100%;
+            height: 8px;
+            background: transparent;
+        }
+
+        .icono-espaciado {
+            margin-left: 25px;
+        }
+
+        .login-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.15);
+            padding: 40px;
+            border: 2px solid var(--color-rosa-suave);
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .titulo-login {
+            font-family: 'Pacifico', cursive;
+            color: var(--color-chocolate);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-family: 'Pacifico', cursive;
+            color: var(--color-chocolate);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 16px;
+            font-family: 'Lato', sans-serif;
+            color: var(--color-texto-principal);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--color-rosa-suave);
+            box-shadow: 0 0 0 0.2rem rgba(255, 192, 203, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .form-control::placeholder {
+            color: var(--color-texto-secundario);
+            font-style: italic;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+            border: none;
+            color: white;
+            font-family: 'Pacifico', cursive;
+            font-weight: 400;
+            font-size: 20px;
+            padding: 12px 30px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--color-chocolate);
+            color: var(--color-chocolate);
+            font-family: 'Lato', sans-serif;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 10px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--color-chocolate);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.2);
+        }
+
+        .alert {
+            border-radius: 10px;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .alert-success {
+            background-color: rgba(255, 192, 203, 0.2);
+            border-color: var(--color-rosa-suave);
+            color: var(--color-chocolate);
+        }
+
+        .alert-danger {
+            background-color: rgba(139, 69, 19, 0.1);
+            border-color: var(--color-chocolate);
+            color: var(--color-chocolate);
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .forgot-password a {
+            color: var(--color-chocolate);
+            text-decoration: none;
+            font-family: 'Lato', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .forgot-password a:hover {
+            color: var(--color-rosa-suave);
+            text-decoration: underline;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            color: var(--color-texto-secundario);
+            font-family: 'Lato', sans-serif;
+            font-size: 14px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--color-texto-secundario);
+            cursor: pointer;
+            z-index: 10;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover {
+            color: var(--color-chocolate);
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-family: 'Lato', sans-serif;
+            font-size: 14px;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--color-rosa-suave);
+            border-color: var(--color-rosa-suave);
+        }
+
+        .form-check-input:focus {
+            border-color: var(--color-rosa-suave);
+            box-shadow: 0 0 0 0.25rem rgba(255, 192, 203, 0.25);
+        }
+
+        .welcome-message {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 192, 203, 0.1), rgba(139, 69, 19, 0.05));
+            border-radius: 10px;
+            border: 1px solid rgba(255, 192, 203, 0.3);
+        }
+
+        .welcome-message h4 {
+            color: var(--color-chocolate);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .welcome-message p {
+            color: var(--color-texto-principal);
+            font-size: 14px;
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="assets\images\LogoTitle.png" alt="Bootstrap" width="60" height="60">
+                    <div class="row ms-3"><h3><strong>Pastelería<br>Mil Sabores</strong></h3></div>
+                </a>
+                <a href="index.html" type="button" class="btn botones ms-3">Inicio</a>
+                <a href="catalogo.html" type="button" class="btn botones ms-3">Productos</a>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Buscar producto..." aria-label="Search" />
+                    <button class="btn botones" type="submit">Buscar</button>
+                </form>
+
+                <div class="dropdown-hover icono-espaciado">
+                    <i class="fa-solid fa-user iconos"></i>
+                    <div class="dropdown-content">
+                        <a href="iniciosesion.html"><i class=""></i>Iniciar Sesión</a>
+                        <a href="perfil.html"><i class=""></i>Editar perfil</a>
+                        <a href="registro.html"><i class=""></i>Registrarse</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <main>
+        <div class="container d-flex justify-content-center align-items-center min-vh-100 py-5">
+            <div class="row w-100 justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+                    <div class="login-container">
+                        <div class="welcome-message">
+                            <h4><i class="fas fa-cookie-bite me-2"></i>¡Bienvenido de vuelta!</h4>
+                            <p>Inicia sesión para acceder a tus pedidos y ofertas especiales</p>
+                        </div>
+
+                        <h1 class="titulo-login">
+                            Iniciar Sesión
+                        </h1>
+
+                        <form id="formLogin">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope me-2"></i>Correo electrónico
+                                </label>
+                                <input type="email" class="form-control" id="email" placeholder="ejemplo@correo.com" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label">
+                                    <i class="fas fa-lock me-2"></i>Contraseña
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="password" placeholder="Tu contraseña" required>
+                                    <button type="button" class="password-toggle" onclick="togglePassword()">
+                                        <i class="fas fa-eye" id="eyeIcon"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="remember-me">
+                                <input class="form-check-input" type="checkbox" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">
+                                    Recordar mi sesión
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-login">
+                                <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                            </button>
+
+                            <div class="forgot-password">
+                                <a href="#" onclick="showForgotPassword()">¿Olvidaste tu contraseña?</a>
+                            </div>
+
+                            <div class="divider">
+                                <span>o</span>
+                            </div>
+
+                            <button type="button" class="btn btn-secondary" onclick="window.location.href='registro.html'">
+                                <i class="fas fa-user-plus me-2"></i>Crear nueva cuenta
+                            </button>
+                        </form>
+
+                        <div id="resultado" class="alert mt-3 d-none"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <center>
+        </p>2025 Pastelería Mil Sabores - Todos los derechos reservados</p>
+        <img src="assets/images/RedesSociales.png" style="background-color: #5D4037; width: 10%; padding: 10px 10px 10px 10px; border-radius: 5%;"  alt="">
+        <p>Compartenos en tus Redes Sociales</p>
+        </center>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Base de datos de usuarios de prueba
+        const usuarios = [
+            { email: 'juan.gonzalez@email.com', password: 'admin123', nombre: 'Juan Carlos González' },
+            { email: 'maria.lopez@email.com', password: 'maria456', nombre: 'María López' },
+            { email: 'admin@milsabores.com', password: 'admin2025', nombre: 'Administrador' }
+        ];
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.className = 'fas fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.className = 'fas fa-eye';
+            }
+        }
+
+        function showForgotPassword() {
+            const email = document.getElementById('email').value;
+            if (!email) {
+                mostrarAlerta('Por favor ingresa tu correo electrónico primero', 'warning');
+                document.getElementById('email').focus();
+                return;
+            }
+            
+            // Verificar si el email existe
+            const usuarioExiste = usuarios.find(u => u.email === email);
+            if (usuarioExiste) {
+                mostrarAlerta('Se ha enviado un enlace de recuperación a tu correo electrónico', 'success');
+            } else {
+                mostrarAlerta('No se encontró una cuenta asociada a este correo electrónico', 'danger');
+            }
+        }
+
+        function mostrarAlerta(mensaje, tipo) {
+            const resultado = document.getElementById('resultado');
+            resultado.className = `alert alert-${tipo} mt-3`;
+            resultado.textContent = mensaje;
+            resultado.classList.remove('d-none');
+            
+            setTimeout(() => {
+                resultado.classList.add('d-none');
+            }, 5000);
+        }
+
+        document.getElementById('formLogin').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            if (!email || !password) {
+                mostrarAlerta('Por favor completa todos los campos', 'danger');
+                return;
+            }
+            
+            // Validar credenciales
+            const usuario = usuarios.find(u => u.email === email && u.password === password);
+            
+            if (usuario) {
+                mostrarAlerta(`¡Bienvenido/a ${usuario.nombre}! Iniciando sesión...`, 'success');
+                
+                // Simular guardado de sesión
+                if (rememberMe) {
+                    localStorage.setItem('sesionActiva', JSON.stringify({
+                        email: usuario.email,
+                        nombre: usuario.nombre,
+                        fechaInicio: new Date().toISOString()
+                    }));
+                }
+                
+                // Redireccionar después de 2 segundos
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+                
+            } else {
+                mostrarAlerta('Correo electrónico o contraseña incorrectos', 'danger');
+                document.getElementById('password').value = '';
+            }
+        });
+
+        // Verificar si ya hay una sesión activa al cargar la página
+        window.addEventListener('load', function() {
+            const sesionActiva = localStorage.getItem('sesionActiva');
+            if (sesionActiva) {
+                const datos = JSON.parse(sesionActiva);
+                mostrarAlerta(`Ya tienes una sesión activa como ${datos.nombre}. Redirigiendo...`, 'info');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+            }
+        });
+
+        // Validación en tiempo real del email
+        document.getElementById('email').addEventListener('blur', function() {
+            const email = this.value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (email && !emailRegex.test(email)) {
+                this.classList.add('is-invalid');
+            } else if (email) {
+                this.classList.remove('is-invalid');
+                this.classList.add('is-valid');
+            }
+        });
+
+        // Validación de contraseña
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            
+            if (password.length < 6 && password.length > 0) {
+                this.classList.add('is-invalid');
+                this.classList.remove('is-valid');
+            } else if (password.length >= 6) {
+                this.classList.remove('is-invalid');
+                this.classList.add('is-valid');
+            }
+        });
+    </script>
+</body>
+</html>

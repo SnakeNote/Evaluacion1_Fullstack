@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets\images\LogoTitle.png">
+    <title>Registro - Pastelería Mil Sabores</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-fondo-principal: #FFF5E1;
+            --color-rosa-suave: #FFC0CB;
+            --color-chocolate: #8B4513;
+            --color-texto-principal: #5D4037;
+            --color-texto-secundario: #B0BEC5;
+        }
+
+        body {
+            background-color: var(--color-fondo-principal) !important;
+            font-family: 'Lato', sans-serif;
+            color: var(--color-texto-principal);
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Pacifico', cursive;
+            color: var(--color-chocolate);
+        }
+
+        .navbar {
+            background-color: white !important;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            border: none;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+        }
+
+        .navbar-brand img {
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover img {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .textoCuerpo {
+            color: var(--color-chocolate);
+            font-family: 'Lato', sans-serif;
+        }
+
+        .botones {
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+            color: white;
+            font-family: 'Pacifico', cursive;
+            font-weight: 400;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            border: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            padding: 8px 20px;
+        }
+
+        .botones:hover {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .iconos {
+            color: var(--color-texto-principal);
+            font-size: 28px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .iconos:hover {
+            color: var(--color-chocolate);
+            transform: translateY(-2px);
+        }
+
+        .dropdown-hover {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            min-width: 180px;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.15);
+            border-radius: 12px;
+            z-index: 1000;
+            border: 2px solid var(--color-rosa-suave);
+            margin-top: 8px;
+            overflow: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+
+        .dropdown-content a {
+            color: var(--color-texto-principal);
+            padding: 15px 20px;
+            text-decoration: none;
+            display: block;
+            font-family: 'Lato', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background: linear-gradient(135deg, var(--color-rosa-suave), rgba(255, 192, 203, 0.3));
+            color: var(--color-chocolate);
+            transform: translateX(5px);
+        }
+
+        .dropdown-hover:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown-hover:hover .dropdown-content,
+        .dropdown-content:hover {
+            display: block;
+        }
+
+        .dropdown-hover::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 100%;
+            height: 8px;
+            background: transparent;
+        }
+
+        .icono-espaciado {
+            margin-left: 25px;
+        }
+
+        .form-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.15);
+            padding: 40px;
+            border: 2px solid var(--color-rosa-suave);
+        }
+
+        .titulo-registro {
+            font-family: 'Pacifico', cursive;
+            color: var(--color-chocolate);
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            font-family: 'Pacifico', cursive;
+            color: var(--color-chocolate);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 16px;
+            font-family: 'Lato', sans-serif;
+            color: var(--color-texto-principal);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--color-rosa-suave);
+            box-shadow: 0 0 0 0.2rem rgba(255, 192, 203, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .form-control::placeholder {
+            color: var(--color-texto-secundario);
+            font-style: italic;
+        }
+
+        .btn-registro {
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+            border: none;
+            color: white;
+            font-family: 'Pacifico', cursive;
+            font-weight: 400;
+            font-size: 20px;
+            padding: 12px 30px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .btn-registro:hover {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.2);
+        }
+
+        .alert {
+            border-radius: 10px;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .alert-success {
+            background-color: rgba(255, 192, 203, 0.2);
+            border-color: var(--color-rosa-suave);
+            color: var(--color-chocolate);
+        }
+
+        .alert-danger {
+            background-color: rgba(139, 69, 19, 0.1);
+            border-color: var(--color-chocolate);
+            color: var(--color-chocolate);
+        }
+
+        .discount-message {
+            margin-top: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .discount-success {
+            background-color: #d1f2d1;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .discount-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="col-lg-12">
+                <nav class="navbar">
+                    <div class="container">
+                        <a class="navbar-brand d-flex align-items-center" href="index.html">
+                            <img src="assets\images\LogoTitle.png" alt="Bootstrap" width="60" height="60">
+                            <div class="row ms-3"><h3><strong>Pastelería<br>Mil Sabores</strong></h3></div>
+                        </a>
+                        <a href="index.html" type="button" class="btn botones ms-3">Inicio</a>
+                        <a href="catalogo.html" type="button" class="btn botones ms-3">Productos</a>
+                        <form class="d-flex" role="search">
+                            <input class="form-control me-2" type="search" placeholder="Buscar producto..." aria-label="Search" />
+                            <button class="btn botones" type="submit">Buscar</button>
+                        </form>
+
+                        <div class="dropdown-hover icono-espaciado">
+                            <i class="fa-solid fa-user iconos"></i>
+                            <div class="dropdown-content">
+                                <a href="iniciosesion.html"><i class=""></i>Iniciar Sesión</a>
+                                <a href="perfil.html"><i class=""></i>Editar perfil</a>
+                                <a href="registro.html"><i class=""></i>Registrarse</a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container d-flex justify-content-center align-items-center min-vh-100 py-5">
+            <div class="row w-100 justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+                    <div class="form-container">
+                        <h1 class="titulo-registro">
+                            Registro de Usuario
+                        </h1>
+
+                        <form id="formRegistro">
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">
+                                    Nombre
+                                </label>
+                                <input type="text" class="form-control" id="nombre" placeholder="Ingresa tu nombre" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="apellido" class="form-label">
+                                    Apellido
+                                </label>
+                                <input type="text" class="form-control" id="apellido" placeholder="Ingresa tu apellido" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="correo" class="form-label">
+                                    Correo electrónico
+                                </label>
+                                <input type="email" class="form-control" id="correo" placeholder="ejemplo@correo.com" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="contraseña" class="form-label">
+                                    Contraseña
+                                </label>
+                                <input type="password" class="form-control" id="contraseña" placeholder="Tu contraseña" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="codigo" class="form-label">
+                                    <i class="fas fa-gift me-2"></i>Código de descuento (opcional)
+                                </label>
+                                <input type="text" class="form-control" id="codigo" 
+                                    placeholder="Ingresa tu codigo de descuento"
+                                    oninput="validarCodigoDescuento(this.value)">
+                                <div id="discount_message" class="discount-message"></div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="fechaNacimiento" class="form-label">
+                                    Fecha de Nacimiento
+                                </label>
+                                <input type="date" class="form-control" id="fechaNacimiento" required>
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-registro">
+                                    Registrarse
+                                </button>
+                            </div>
+                        </form>
+
+                        <div id="resultado" class="alert mt-3 d-none"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <center>
+        </p>2025 Pastelería Mil Sabores - Todos los derechos reservados</p>
+        <img src="assets/images/RedesSociales.png" style="background-color: #5D4037; width: 10%; padding: 10px 10px 10px 10px; border-radius: 5%;"  alt="">
+        <p>Compartenos en tus Redes Sociales</p>
+        </center>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+let codigoValido = false;
+
+function validarCodigoDescuento(codigo) {
+    const messageDiv = document.getElementById('discount_message');
+    codigo = codigo.trim().toUpperCase();
+    
+    if (codigo === '') {
+        messageDiv.style.display = 'none';
+        codigoValido = false;
+    } else if (codigo === 'FELICES50') {
+        codigoValido = true;
+        messageDiv.innerHTML = '✓ Código válido: 10% descuento de por vida activado';
+        messageDiv.className = 'discount-message discount-success';
+        messageDiv.style.display = 'block';
+    } else {
+        codigoValido = false;
+        messageDiv.innerHTML = '✗ Código no válido';
+        messageDiv.className = 'discount-message discount-error';
+        messageDiv.style.display = 'block';
+    }
+}
+
+document.getElementById('formRegistro').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const nombre = document.getElementById('nombre').value;
+    const apellido = document.getElementById('apellido').value;
+    const correo = document.getElementById('correo').value;
+    const contraseña = document.getElementById('contraseña').value;
+    const fechaNacimiento = document.getElementById('fechaNacimiento').value;
+    const resultado = document.getElementById('resultado');
+    
+    if (nombre && apellido && correo && contraseña && fechaNacimiento) {
+        let mensaje = `¡Registro exitoso! Bienvenido/a ${nombre} ${apellido} a Pastelería Mil Sabores`;
+        
+        if (codigoValido) {
+            mensaje += '\n\n🎉 CÓDIGO FELICES50 ACTIVADO\nTienes 10% de descuento DE POR VIDA';
+        }
+        
+        resultado.className = 'alert alert-success mt-3';
+        resultado.textContent = mensaje;
+        resultado.classList.remove('d-none');
+        
+        this.reset();
+        codigoValido = false;
+        
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 3000);
+        
+    } else {
+        resultado.className = 'alert alert-danger mt-3';
+        resultado.textContent = 'Por favor, completa todos los campos obligatorios.';
+        resultado.classList.remove('d-none');
+    }
+});
+</script>
+
+    
+</body>
+</html>

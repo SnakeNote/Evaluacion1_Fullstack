@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets\images\LogoTitle.png">
+    <title>Pastelería Mil Sabores</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Pacifico&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-fondo-principal: #FFF5E1;
+            --color-rosa-suave: #FFC0CB;
+            --color-chocolate: #8B4513;
+            --color-texto-principal: #5D4037;
+            --color-texto-secundario: #B0BEC5;
+        }
+
+        body {
+            background-color: var(--color-fondo-principal);
+            font-family: 'Lato', sans-serif;
+            color: var(--color-texto-principal);
+            padding-top: 120px;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Pacifico', cursive;
+            color: var(--color-chocolate);
+        }
+
+        .navbar {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            border: none;
+            padding: 15px 0;
+            position: fixed;
+            top: 0px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 1200px;
+            z-index: 1050;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.8rem !important;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            color: var(--color-rosa-suave);
+            transform: translateY(-2px);
+        }
+
+        .navbar-brand img {
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover img {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        
+
+        .navbar-btn {
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+            border: none;
+            color: white;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Lato', sans-serif;
+            font-weight: 600;
+        }
+
+        .navbar-btn:hover {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .textoCuerpo {
+            color: var(--color-chocolate);
+            font-family: 'Lato', sans-serif;
+        }
+
+        .botones {
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+            color: white;
+            font-family: 'Pacifico', cursive;
+            font-weight: 400;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            border: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            padding: 8px 20px;
+        }
+
+        .botones:hover {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .iconos {
+            color: var(--color-texto-principal);
+            font-size: 28px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .iconos:hover {
+            color: var(--color-chocolate);
+            transform: translateY(-2px);
+        }
+
+        .dropdown-hover {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            min-width: 180px;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.15);
+            border-radius: 12px;
+            z-index: 1000;
+            border: 2px solid var(--color-rosa-suave);
+            margin-top: 8px;
+            overflow: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+
+        }
+
+        .dropdown-content a {
+            color: var(--color-texto-principal);
+            padding: 15px 20px;
+            text-decoration: none;
+            display: block;
+            font-family: 'Lato', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background: linear-gradient(135deg, var(--color-rosa-suave), rgba(255, 192, 203, 0.3));
+            color: var(--color-chocolate);
+            transform: translateX(5px);
+        }
+
+        .dropdown-hover:hover .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .dropdown-hover:hover .dropdown-content,
+        .dropdown-content:hover {
+            display: block;
+        }
+
+        .dropdown-hover::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 100%;
+            height: 8px;
+            background: transparent;
+        }
+
+        .icono-espaciado {
+            margin-left: 25px;
+        }
+
+        .form-control {
+            border: 2px solid #e0e0e0;
+            color: var(--color-texto-principal);
+            border-radius: 8px;
+            font-family: 'Lato', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--color-rosa-suave);
+            box-shadow: 0 0 0 0.2rem rgba(255, 192, 203, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .form-control::placeholder {
+            color: var(--color-texto-secundario);
+            font-style: italic;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            background-color: white;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.2);
+        }
+
+        .card-body {
+            background-color: white;
+            padding: 20px;
+        }
+
+        .card h5 {
+            color: var(--color-chocolate);
+            font-family: 'Pacifico', cursive;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .card h4 {
+            color: var(--color-rosa-suave);
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card .card-text {
+            color: var(--color-texto-principal);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .btn-carrito {
+            --bs-btn-padding-y: 0.5rem;
+            --bs-btn-padding-x: 1rem;
+            --bs-btn-font-size: 0.9rem;
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+            border: none;
+            color: white;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-family: 'Lato', sans-serif;
+            font-weight: 600;
+        }
+
+        .btn-carrito:hover {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .card-img-top {
+            transition: transform 0.3s ease;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .card:hover .card-img-top {
+            transform: scale(1.02);
+        }
+
+        .filter-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 192, 203, 0.1));
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            border: 2px solid var(--color-rosa-suave);
+        }
+
+        .filter-btn {
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+            border: none;
+            color: white;
+            margin: 5px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-family: 'Lato', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.2);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--color-chocolate), #6d3610);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .product-card {
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .product-card.hidden {
+            display: none;
+        }
+
+        .offcanvas {
+            width: 420px;
+        }
+
+        .offcanvas-header {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            color: white;
+        }
+
+        .offcanvas-body {
+            background-color: var(--color-fondo-principal);
+            color: var(--color-texto-principal);
+        }
+
+        .producto-carrito {
+            border-bottom: 2px solid rgba(255, 192, 203, 0.3);
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .producto-carrito:last-child {
+            border-bottom: none;
+        }
+
+        .producto-carrito:hover {
+            background-color: rgba(255, 192, 203, 0.05);
+            border-radius: 8px;
+            margin: 0 -10px;
+            padding: 20px 10px;
+        }
+
+        .cantidad-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .cantidad-controls button {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--color-rosa-suave);
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .cantidad-controls button:hover {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            transform: scale(1.1);
+        }
+
+        .cantidad-controls span {
+            background-color: white;
+            border: 2px solid var(--color-rosa-suave);
+            border-radius: 8px;
+            padding: 4px 12px;
+            font-weight: 600;
+            color: var(--color-chocolate);
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .cantidad-controls button[onclick*="eliminarProducto"] {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            border-color: #dc3545;
+            width: 28px;
+            height: 28px;
+        }
+
+        .cantidad-controls button[onclick*="eliminarProducto"]:hover {
+            background: linear-gradient(135deg, #c82333, #bd2130);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="index.html">
+                    <img src="assets\images\LogoTitle.png" alt="Bootstrap" width="60" height="60">
+                    <div class="row ms-3"><h3><strong>Pastelería<br>Mil Sabores</strong></h3></div>
+                </a>
+                <a href="index.html" type="button" class="btn botones ms-3">Inicio</a>
+                <a href="catalogo.html" type="button" class="btn botones ms-3">Productos</a>
+                <form class="d-flex" role="search">
+                    <input class="form-control me-2" type="search" placeholder="Buscar producto..."
+                        aria-label="Search" />
+                    <button class="btn botones" type="submit">Buscar</button>
+                </form>
+
+                <div class="dropdown-hover icono-espaciado">
+                    <i class="fa-solid fa-user iconos"></i>
+                    <div class="dropdown-content">
+                        <a href="iniciosesion.html"><i class=""></i>Iniciar Sesión</a>
+                        <a href="perfil.html"><i class=""></i>Editar perfil</a>
+                        <a href="registro.html"><i class=""></i>Registrarse</a>
+                    </div>
+                </div>
+                <div>
+                    <button class="btn navbar-btn" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#carritoOffcanvas">
+                        <i class="fas fa-shopping-cart me-2"></i>Carrito (<span id="contadorCarrito">0</span>)
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section class="container my-4">
+        <div class="filter-container">
+            <div class="text-center">
+                <button class="btn filter-btn active" data-filter="all">Todos los productos</button>
+                <button class="btn filter-btn" data-filter="torta-cuadrada">Tortas Cuadradas</button>
+                <button class="btn filter-btn" data-filter="torta-circular">Tortas Circulares</button>
+                <button class="btn filter-btn" data-filter="postre-individual">Postres Individuales</button>
+                <button class="btn filter-btn" data-filter="sin-azucar">Sin Azúcar</button>
+                <button class="btn filter-btn" data-filter="pasteleria-tradicional">Pastelería Tradicional</button>
+                <button class="btn filter-btn" data-filter="sin-gluten">Sin Gluten</button>
+                <button class="btn filter-btn" data-filter="vegano">Veganos</button>
+                <button class="btn filter-btn" data-filter="especial">Tortas Especiales</button>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 product-card" data-category="torta-cuadrada">
+                    <div class="card h-100">
+                        <img src="assets/images/TortaCuadradaChocolate.png" class="card-img-top"
+                            alt="Torta cuadrada de chocolate">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Torta Cuadrada de Chocolate</h5>
+                            <h4>$45.000</h4>
+                            <p class="card-text">Deliciosa torta de chocolate con capas de ganache y un toque de avellanas. Personalizable con mensajes especiales.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto"
+                                onclick="agregarAlCarrito('Torta Cuadrada de Chocolate', 45000,'assets/images/TortaCuadradaChocolate.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 product-card" data-category="torta-cuadrada">
+                    <div class="card h-100">
+                        <img src="assets/images/TortaCuadradaFrutas.png" class="card-img-top"
+                            alt="Torta cuadrada de frutas">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Torta Cuadrada de Frutas</h5>
+                            <h4>$50.000</h4>
+                            <p class="card-text">Una mezcla de frutas frescas y crema chantilly sobre un suave bizcocho de vainilla, ideal para celebraciones.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto"
+                                onclick="agregarAlCarrito('Torta Cuadrada de Frutas', 50000, 'assets/images/TortaCuadradaFrutas.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 product-card" data-category="torta-circular">
+                    <div class="card h-100">
+                        <img src="assets/images/TortaCircularVainilla.png" class="card-img-top"
+                            alt="Torta circular de vainilla">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Torta Circular de Vainilla</h5>
+                            <h4>$40.000</h4>
+                            <p class="card-text">Bizcocho de vainilla clásico relleno con crema pastelera y cubierto con un glaseado dulce, perfecto para cualquier ocasión.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto"
+                                onclick="agregarAlCarrito('Torta Circular de Vainilla', 40000, 'assets/images/TortaCircularVainilla.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 product-card" data-category="torta-circular">
+                    <div class="card h-100">
+                        <img src="assets/images/TortaCircularManjar.png" class="card-img-top"
+                            alt="Torta circular de manjar">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Torta Circular de Manjar</h5>
+                            <h4>$42.000</h4>
+                            <p class="card-text">Torta tradicional chilena con manjar y nueces, un deleite para los amantes de los sabores dulces y clásicos.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto"
+                                onclick="agregarAlCarrito('Torta Circular de Manjar', 42000, 'assets/images/TortaCircularManjar.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 my-3 product-card" data-category="postre-individual">
+                    <div class="card h-100">
+                        <img src="assets/images/MousseChocolate.png" class="card-img-top" alt="Mousse de chocolate">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Mousse de Chocolate</h5>
+                            <h4>$5.000</h4>
+                            <p class="card-text">Postre individual cremoso y suave, hecho con chocolate de alta calidad, ideal para los amantes del chocolate.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto"
+                                onclick="agregarAlCarrito('Mousse de Chocolate', 5000, 'assets/images/MousseChocolate.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 my-3 product-card" data-category="postre-individual">
+                    <div class="card h-100">
+                        <img src="assets/images/Tiramisu.png" class="card-img-top" alt="Tiramisú Clásico">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Tiramisú Clásico</h5>
+                            <h4>$5.500</h4>
+                            <p class="card-text">Un postre italiano individual con capas de café, mascarpone y cacao, perfecto para finalizar cualquier comida.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto"
+                                onclick="agregarAlCarrito('Tiramisú Clásico', 5500, 'assets/images/Tiramisu.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 my-3 product-card" data-category="sin-azucar">
+                    <div class="card h-100">
+                        <img src="assets/images/TortaNaranjaSinAzucar.png" class="card-img-top"
+                            alt="Torta Sin Azúcar de Naranja">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Torta Sin Azúcar de Naranja</h5>
+                            <h4>$48.000</h4>
+                            <p class="card-text">Torta ligera y deliciosa, endulzada naturalmente, ideal para quienes buscan opciones más saludables.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto"
+                                onclick="agregarAlCarrito('Torta Sin Azúcar de Naranja', 48000, 'assets/images/TortaNaranjaSinAzucar.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 my-3 product-card" data-category="sin-azucar">
+                    <div class="card h-100">
+                        <img src="assets/images/CheesecakeSinAzucar.png" class="card-img-top"
+                            alt="Cheesecake Sin Azúcar">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Cheesecake Sin Azúcar</h5>
+                            <h4>$47.000</h4>
+                            <p class="card-text">Suave y cremoso, este cheesecake es una opción perfecta para disfrutar sin culpa.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto"
+                                onclick="agregarAlCarrito('Cheesecake Sin Azúcar', 47000, 'assets/images/CheesecakeSinAzucar.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 my-3 product-card" data-category="pasteleria-tradicional">
+                    <div class="card h-100">
+                        <img src="assets/images/TartaSantiago.png" class="card-img-top" alt="Tarta de Santiago">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Tarta de Santiago</h5>
+                            <h4>$6.000</h4>
+                            <p class="card-text">Tradicional tarta española hecha con almendras, azúcar, y huevos, una delicia para los amantes de los postres clásicos.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto"
+                                onclick="agregarAlCarrito('Tarta de Santiago', 6000, 'assets/images/TartaSantiago.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 my-3 product-card" data-category="pasteleria-tradicional">
+                    <div class="card h-100">
+                        <img src="assets/images/EmpanadaManzana.png" class="card-img-top" alt="Empanada de Manzana">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Empanada de Manzana</h5>
+                            <h4>$3.000</h4>
+                            <p class="card-text">Pastelería tradicional rellena de manzanas especiadas, perfecta para un dulce desayuno o merienda.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto"
+                                onclick="agregarAlCarrito('Empanada de Manzana', 3000, 'assets/images/EmpanadaManzana.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 my-3 product-card" data-category="sin-gluten">
+                    <div class="card h-100">
+                        <img src="assets/images/BrownieSinGluten.png" class="card-img-top" alt="Brownie Sin Gluten">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Brownie Sin Gluten</h5>
+                            <h4>$4.000</h4>
+                            <p class="card-text">Rico y denso, este brownie es perfecto para quienes necesitan evitar el gluten sin sacrificar el sabor.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto"
+                                onclick="agregarAlCarrito('Brownie Sin Gluten', 4000, 'assets/images/BrownieSinGluten.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 my-3 product-card" data-category="sin-gluten">
+                    <div class="card h-100">
+                        <img src="assets/images/PanSinGluten.png" class="card-img-top" alt="Pan Sin Gluten">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Pan Sin Gluten</h5>
+                            <h4>$3.500</h4>
+                            <p class="card-text">Suave y esponjoso, ideal para sándwiches o para acompañar cualquier comida.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto" onclick="agregarAlCarrito('Pan Sin Gluten', 3500, 'assets/images/PanSinGluten.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 my-3 product-card" data-category="vegano">
+                    <div class="card h-100">
+                        <img src="assets/images/TortaVeganaChocolate.png" class="card-img-top"
+                            alt="Torta Vegana de Chocolate">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Torta Vegana de Chocolate</h5>
+                            <h4>$50.000</h4>
+                            <p class="card-text">Torta de chocolate húmeda y deliciosa, hecha sin productos de origen animal, perfecta para veganos.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto" onclick="agregarAlCarrito('Torta Vegana de Chocolate', 50000, 'assets/images/TortaVeganaChocolate.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 my-3 product-card" data-category="vegano">
+                    <div class="card h-100">
+                        <img src="assets/images/GalletasVeganas Avena.png" class="card-img-top"
+                            alt="Galletas Veganas de Avena">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Galletas Veganas de Avena</h5>
+                            <h4>$4.500</h4>
+                            <p class="card-text">Crujientes y sabrosas, estas galletas son una excelente opción para un snack saludable y vegano.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto" onclick="agregarAlCarrito('Galletas Veganas de Avena', 4500, 'assets/images/GalletasVeganas Avena.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 my-3 product-card" data-category="especial">
+                    <div class="card h-100">
+                        <img src="assets/images/TortaCumple.png" class="card-img-top"
+                            alt="Torta Especial de Cumpleaños">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Torta Especial de Cumpleaños</h5>
+                            <h4>$55.000</h4>
+                            <p class="card-text">Diseñada especialmente para celebraciones, personalizable con decoraciones y mensajes únicos</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto" onclick="agregarAlCarrito('Torta Especial de Cumpleaños', 55000, 'assets/images/TortaCumple.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 my-3 product-card" data-category="especial">
+                    <div class="card h-100">
+                        <img src="assets/images/TortaBoda.png" class="card-img-top" alt="Torta Especial de Boda">
+                        <div class="card-body d-flex flex-column">
+                            <h5>Torta Especial de Boda</h5>
+                            <h4>$60.000</h4>
+                            <p class="card-text">Elegante y deliciosa, esta torta está diseñada para ser el centro de atención en cualquier boda.</p>
+                            <button type="button" class="btn btn-primary btn-carrito mt-auto" onclick="agregarAlCarrito('Torta Especial de Boda', 60000, 'assets/images/TortaBoda.png')">Agregar al carrito</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <center>
+        </p>2025 Pastelería Mil Sabores - Todos los derechos reservados</p>
+        <img src="assets/images/RedesSociales.png" style="background-color: #5D4037; width: 10%; padding: 10px 10px 10px 10px; border-radius: 5%;"  alt="">
+        <p>Compartenos en tus Redes Sociales</p>
+        </center>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const filter = this.getAttribute('data-filter');
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    productCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filter === 'all' || category === filter) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="carritoOffcanvas" data-bs-backdrop="true">
+        <div class="offcanvas-header" style="background-color: #5D4037; color: #FFF5E1;">
+            <h5 class="offcanvas-title">🛒 Mi Carrito</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body" style="background-color: #FFF5E1; color: #5D4037;">
+            <div id="productosCarrito">
+                <div class="text-center text-muted">
+                    <p>Tu carrito está vacío</p>
+                    <i class="fas fa-shopping-cart fa-3x mb-3" style="opacity: 0.3;"></i>
+                </div>
+            </div>
+
+            <div class="mt-auto">
+                <hr>
+                <div class="d-flex justify-content-between mb-3">
+                    <strong>Total: </strong>
+                    <strong id="totalCarrito">$0</strong>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button class="btn botones" onclick="vaciarCarrito()">Vaciar Carrito</button>
+                    <button class="btn botones" onclick="procederPago()">Proceder al Pago</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var carrito = [];
+
+        function agregarAlCarrito(nombre, precio, imagen) {
+            var productoExistente = null;
+            for (var i = 0; i < carrito.length; i++) {
+                if (carrito[i].nombre === nombre) {
+                    productoExistente = carrito[i];
+                    break;
+                }
+            }
+
+            if (productoExistente) {
+                productoExistente.cantidad += 1;
+            } else {
+                carrito.push({
+                    nombre: nombre,
+                    precio: precio,
+                    imagen: imagen,
+                    cantidad: 1
+                });
+            }
+
+            actualizarCarrito();
+        }
+
+        function actualizarCarrito() {
+            var container = document.getElementById('productosCarrito');
+            var contador = document.getElementById('contadorCarrito');
+            var total = document.getElementById('totalCarrito');
+
+            if (carrito.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center text-muted">
+                        <p>Tu carrito está vacío</p>
+                        <i class="fas fa-shopping-cart fa-3x mb-3" style="opacity: 0.3;"></i>
+                    </div>
+                `;
+                contador.textContent = '0';
+                total.textContent = '$0';
+                return;
+            }
+
+            var html = '';
+            var totalPrecio = 0;
+            var totalItems = 0;
+
+            for (var i = 0; i < carrito.length; i++) {
+                var producto = carrito[i];
+                var subtotal = producto.precio * producto.cantidad;
+                totalPrecio += subtotal;
+                totalItems += producto.cantidad;
+
+                html += `
+                    <div class="producto-carrito">
+                        <div class="row">
+                            <div class="col-3">
+                                <img src="${producto.imagen}" class="img-fluid rounded" alt="${producto.nombre}">
+                            </div>
+                            <div class="col-9">
+                                <h6>${producto.nombre}</h6>
+                                <p class="text-muted mb-2">${producto.precio.toLocaleString('es-CL')}</p>
+                                <div class="cantidad-controls">
+                                    <button onclick="cambiarCantidad('${producto.nombre}', -1)">-</button>
+                                    <span>${producto.cantidad}</span>
+                                    <button onclick="cambiarCantidad('${producto.nombre}', 1)">+</button>
+                                    <button onclick="eliminarProducto('${producto.nombre}')" class="ms-2" style="background-color: #dc3545; border-color: #dc3545;">×</button>
+                                </div>
+                                <small><strong>Subtotal: ${subtotal.toLocaleString('es-CL')}</strong></small>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+            contador.textContent = totalItems;
+            total.textContent = '$' + totalPrecio.toLocaleString('es-CL');
+        }
+
+        function cambiarCantidad(nombre, cambio) {
+            for (var i = 0; i < carrito.length; i++) {
+                if (carrito[i].nombre === nombre) {
+                    carrito[i].cantidad += cambio;
+                    if (carrito[i].cantidad <= 0) {
+                        carrito.splice(i, 1);
+                    }
+                    break;
+                }
+            }
+            actualizarCarrito();
+        }
+
+        function eliminarProducto(nombre) {
+            for (var i = 0; i < carrito.length; i++) {
+                if (carrito[i].nombre === nombre) {
+                    carrito.splice(i, 1);
+                    break;
+                }
+            }
+            actualizarCarrito();
+        }
+
+        function vaciarCarrito() {
+            carrito = [];
+            actualizarCarrito();
+        }
+
+        function procederPago() {
+            if (carrito.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            alert('Redirigiendo al proceso de pago...');
+        }
+    </script>
+</body>
+</html>

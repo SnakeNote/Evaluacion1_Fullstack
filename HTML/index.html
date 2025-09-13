@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="assets\images\LogoTitle.png">
+    <title>Pastelería Mil Sabores - Inicio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Pacifico&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --color-fondo-principal: #FFF5E1;
+            --color-rosa-suave: #FFC0CB;
+            --color-chocolate: #8B4513;
+            --color-texto-principal: #5D4037;
+            --color-texto-secundario: #B0BEC5;
+        }
+
+        body {
+            background-color: var(--color-fondo-principal);
+            font-family: 'Lato', sans-serif;
+            color: var(--color-texto-principal);
+            padding-top: 120px;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Pacifico', cursive;
+            color: var(--color-chocolate);
+        }
+
+        .navbar {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            border: none;
+            padding: 15px 0;
+            position: fixed;
+            top: 0px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 1200px;
+            z-index: 1050;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            color: var(--color-rosa-suave);
+            transform: translateY(-2px);
+        }
+
+        .navbar-brand img {
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover img {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .textoCuerpo {
+            color: var(--color-chocolate);
+            font-family: 'Lato', sans-serif;
+        }
+
+        .botones {
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+            color: white;
+            font-family: 'Pacifico', cursive;
+            font-weight: 400;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            border: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            padding: 8px 20px;
+        }
+
+        .botones:hover {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .navbar-btn {
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+            border: none;
+            color: white;
+            border-radius: 25px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Lato', sans-serif;
+            font-weight: 600;
+        }
+
+        .navbar-btn:hover {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .iconos {
+            color: var(--color-texto-principal);
+            font-size: 28px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .iconos:hover {
+            color: var(--color-chocolate);
+            transform: translateY(-2px);
+        }
+
+        .dropdown-hover {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            min-width: 180px;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.15);
+            border-radius: 12px;
+            z-index: 1000;
+            border: 2px solid var(--color-rosa-suave);
+            margin-top: 8px;
+            overflow: hidden;
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+
+        .dropdown-content a {
+            color: var(--color-texto-principal);
+            padding: 15px 20px;
+            text-decoration: none;
+            display: block;
+            font-family: 'Lato', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-content a:hover {
+            background: linear-gradient(135deg, var(--color-rosa-suave), rgba(255, 192, 203, 0.3));
+            color: var(--color-chocolate);
+            transform: translateX(5px);
+        }
+
+        .dropdown-hover:hover .dropdown-content {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .dropdown-hover:hover .dropdown-content,
+        .dropdown-content:hover {
+            display: block;
+        }
+
+        .dropdown-hover::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 100%;
+            height: 8px;
+            background: transparent;
+        }
+
+        .icono-espaciado {
+            margin-left: 25px;
+        }
+
+        .form-control {
+            border: 2px solid #e0e0e0;
+            color: var(--color-texto-principal);
+            border-radius: 8px;
+            font-family: 'Lato', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--color-rosa-suave);
+            box-shadow: 0 0 0 0.2rem rgba(255, 192, 203, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .form-control::placeholder {
+            color: var(--color-texto-secundario);
+            font-style: italic;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            background-color: white;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.2);
+        }
+
+        .card-body {
+            background-color: white;
+            padding: 20px;
+        }
+
+        .card h5 {
+            color: var(--color-chocolate);
+            font-family: 'Pacifico', cursive;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .card h4 {
+            color: var(--color-rosa-suave);
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card .card-text {
+            color: var(--color-texto-principal);
+            font-family: 'Lato', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .btn-carrito {
+            --bs-btn-padding-y: 0.5rem;
+            --bs-btn-padding-x: 1rem;
+            --bs-btn-font-size: 0.9rem;
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+            border: none;
+            color: white;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-family: 'Lato', sans-serif;
+            font-weight: 600;
+        }
+
+        .btn-carrito:hover {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .card-img-top {
+            transition: transform 0.3s ease;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .card:hover .card-img-top {
+            transform: scale(1.02);
+        }
+
+        .filter-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 192, 203, 0.1));
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+            border: 2px solid var(--color-rosa-suave);
+        }
+
+        .filter-btn {
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+            border: none;
+            color: white;
+            margin: 5px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-family: 'Lato', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.2);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--color-chocolate), #6d3610);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .product-card {
+            transition: all 0.3s ease;
+            margin-bottom: 25px;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .product-card.hidden {
+            display: none;
+        }
+
+        .offcanvas {
+            width: 420px;
+        }
+
+        .offcanvas-header {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            color: white;
+        }
+
+        .offcanvas-body {
+            background-color: var(--color-fondo-principal);
+            color: var(--color-texto-principal);
+        }
+
+        .producto-carrito {
+            border-bottom: 2px solid rgba(255, 192, 203, 0.3);
+            padding: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .producto-carrito:last-child {
+            border-bottom: none;
+        }
+
+        .producto-carrito:hover {
+            background-color: rgba(255, 192, 203, 0.05);
+            border-radius: 8px;
+            margin: 0 -10px;
+            padding: 20px 10px;
+        }
+
+        .cantidad-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .cantidad-controls button {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--color-rosa-suave);
+            background: linear-gradient(135deg, var(--color-rosa-suave), var(--color-chocolate));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .cantidad-controls button:hover {
+            background: linear-gradient(135deg, var(--color-chocolate), var(--color-rosa-suave));
+            transform: scale(1.1);
+        }
+
+        .cantidad-controls span {
+            background-color: white;
+            border: 2px solid var(--color-rosa-suave);
+            border-radius: 8px;
+            padding: 4px 12px;
+            font-weight: 600;
+            color: var(--color-chocolate);
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .cantidad-controls button[onclick*="eliminarProducto"] {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            border-color: #dc3545;
+            width: 28px;
+            height: 28px;
+        }
+
+        .cantidad-controls button[onclick*="eliminarProducto"]:hover {
+            background: linear-gradient(135deg, #c82333, #bd2130);
+            transform: scale(1.1);
+        }
+
+        .redes-sociales {
+            background: rgba(0,0,0,0.5); /* Fondo semitransparente para destacar */
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+.icon-redes {
+  width: 80px; /* ajusta el tamaño según la imagen */
+  cursor: pointer;
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <div class="col-lg-12">
+                <nav class="navbar">
+                    <div class="container">
+                        <a class="navbar-brand d-flex align-items-center" href="index.html">
+                            <img src="assets\images\LogoTitle.png" alt="Bootstrap" width="60" height="60">
+                            <div class="row ms-3"><h3><strong>Pastelería<br>Mil Sabores</strong></h3></div>
+                        </a>
+                        <a href="index.html" type="button" class="btn botones ms-3">Inicio</button></a>
+                        <a href="catalogo.html"  type="button" class="btn botones ms-3">Productos</button></a>
+                        <form class="d-flex" role="search">
+                            <input class="form-control me-2" type="search" placeholder="Buscar producto..."
+                                aria-label="Search" />
+                            <button class="btn botones" type="submit">Buscar</button>
+                        </form>
+
+                        <div class="dropdown-hover icono-espaciado">
+                            <i class="fa-solid fa-user iconos"></i>
+                            <div class="dropdown-content">
+                                <a href="iniciosesion.html"><i class=""></i>Iniciar Sesión</a>
+                                <a href="perfil.html"><i class=""></i>Editar perfil</a>
+                                <a href="registro.html"><i class=""></i>Registrarse</a>
+                            </div>
+                        </div>
+                        <div>
+                        <button class="btn navbar-btn" type="button" data-bs-toggle="offcanvas"
+                            data-bs-target="#carritoOffcanvas">
+                            <i class="fas fa-shopping-cart me-2"></i>Carrito (<span id="contadorCarrito">0</span>)
+                        </button>
+                        </div>
+
+
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div id="carouselExample" class="carousel slide">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                    <a href="registro.html" target="_blank"><img src="assets/images/Banner01.png" class="d-block w-100" alt="banner01"></a>
+                    </div>
+                    <div class="carousel-item">
+                    <a href="registro.html" target="_blank"><img src="assets/images/Banner02.png" class="d-block w-100" alt="banner02"></a>                    </div>
+                    <div class="carousel-item">
+                    <a href="registro.html" target="_blank"><img src="assets/images/Banner03.png" class="d-block w-100" alt="banner03"></a>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+                </div>            
+        </div>
+
+        <section class="container blog-section">
+            <h3 class="text-center mt-5 mb-2">Blog de Repostería</h3>
+            <p class="text-center text-muted mb-4">Consejos y recetas de nuestros estudiantes de gastronomía</p>
+            
+            <div class="row my-2">
+                <div class="col-lg-4 blog-card my-3">
+                    <div class="card h-100 position-relative">
+                        <!-- Contenedor de la imagen principal -->
+                        <div class="position-relative">
+                        <img src="assets/images/Cont01.png" class="blog-img w-100" alt="Técnicas de decoración">
+
+                        <!-- Botón + texto redes sociales -->
+                        <div class="redes-sociales position-absolute top-0 end-0 m-2 d-flex align-items-center">
+                            <span class="me-2 text-white fw-bold">Compartir:</span>
+                            <img src="assets/images/RedesSociales.png" alt="Compartir en redes" class="icon-redes">
+                        </div>
+                        </div>
+
+                        <div class="card-body d-flex flex-column">
+                        <div class="blog-meta">
+                            <i class="fas fa-calendar me-2"></i>15 Enero 2025 | 
+                            <span class="blog-author">María González - Duoc UC</span>
+                        </div>
+                        <h5>5 Técnicas de Decoración para Principiantes</h5>
+                        <p class="card-text">Aprende las técnicas básicas para decorar tus tortas como un profesional. Tips fáciles para empezar en casa.</p>
+                        <button class="btn btn-leer-mas mt-auto">Leer más</button>
+                        </div>
+                    </div>
+                    </div>
+
+
+                <div class="col-lg-4 blog-card my-3">
+                    <div class="card h-100">
+                        <img src="assets/images/Cont02.png" class="blog-img" alt="Receta brownie">
+                        <div class="card-body d-flex flex-column">
+                            <div class="blog-meta">
+                                <i class="fas fa-calendar me-2"></i>12 Enero 2025 | 
+                                <span class="blog-author">Carlos Ramírez - Duoc UC</span>
+                            </div>
+                            <h5>Receta Secreta: Brownies Perfectos</h5>
+                            <p class="card-text">La receta definitiva para hacer brownies húmedos y chocolatosos. Ingredientes simples, resultado profesional.</p>
+                            <button class="btn btn-leer-mas mt-auto">Leer más</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 blog-card my-3">
+                    <div class="card h-100">
+                        <img src="assets/images/Cont03.png" class="blog-img" alt="Conservación postres">
+                        <div class="card-body d-flex flex-column">
+                            <div class="blog-meta">
+                                <i class="fas fa-calendar me-2"></i>10 Enero 2025 | 
+                                <span class="blog-author">Ana López - Duoc UC</span>
+                            </div>
+                            <h5>Cómo Conservar tus Postres Frescos</h5>
+                            <p class="card-text">Consejos profesionales para mantener la frescura y sabor de tus creaciones por más tiempo.</p>
+                            <button class="btn btn-leer-mas mt-auto">Leer más</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 blog-card my-3">
+                    <div class="card h-100">
+                        <img src="assets/images/Cont04.png" class="blog-img" alt="Ingredientes locales">
+                        <div class="card-body d-flex flex-column">
+                            <div class="blog-meta">
+                                <i class="fas fa-calendar me-2"></i>8 Enero 2025 | 
+                                <span class="blog-author">Diego Silva - Duoc UC</span>
+                            </div>
+                            <h5>Ingredientes Chilenos en la Repostería</h5>
+                            <p class="card-text">Descubre cómo usar ingredientes locales como lúcuma y merkén en tus postres para sabores únicos.</p>
+                            <button class="btn btn-leer-mas mt-auto">Leer más</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 blog-card my-3">
+                    <div class="card h-100">
+                        <img src="assets/images/Cont05.png" class="blog-img" alt="Repostería saludable">
+                        <div class="card-body d-flex flex-column">
+                            <div class="blog-meta">
+                                <i class="fas fa-calendar me-2"></i>5 Enero 2025 | 
+                                <span class="blog-author">Sofía Morales - Duoc UC</span>
+                            </div>
+                            <h5>Repostería Saludable: Alternativas Naturales</h5>
+                            <p class="card-text">Sustitutos saludables para azúcar y harinas tradicionales sin perder el sabor en tus postres favoritos.</p>
+                            <button class="btn btn-leer-mas mt-auto">Leer más</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 blog-card my-3">
+                    <div class="card h-100">
+                        <img src="assets/images/Cont06.png" class="blog-img" alt="Errores comunes">
+                        <div class="card-body d-flex flex-column">
+                            <div class="blog-meta">
+                                <i class="fas fa-calendar me-2"></i>2 Enero 2025 | 
+                                <span class="blog-author">Patricio Herrera - Duoc UC</span>
+                            </div>
+                            <h5>10 Errores Comunes al Hornear</h5>
+                            <p class="card-text">Los errores más frecuentes que cometen los principiantes y cómo evitarlos para obtener mejores resultados.</p>
+                            <button class="btn btn-leer-mas mt-auto">Leer más</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr>
+
+
+        </section>
+
+    </main>
+
+    <footer>
+        <center>
+        </p>2025 Pastelería Mil Sabores - Todos los derechos reservados</p>
+        <img src="assets/images/RedesSociales.png" style="background-color: #5D4037; width: 10%; padding: 10px 10px 10px 10px; border-radius: 5%;"  alt="">
+        <p>Compartenos en tus Redes Sociales</p>
+        </center>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="carritoOffcanvas" data-bs-backdrop="true">
+        <div class="offcanvas-header" style="background-color: #5D4037; color: #FFF5E1;">
+            <h5 class="offcanvas-title">🛒 Mi Carrito</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body" style="background-color: #FFF5E1; color: #5D4037;">
+            <div id="productosCarrito">
+                <div class="text-center text-muted">
+                    <p>Tu carrito está vacío</p>
+                    <i class="fas fa-shopping-cart fa-3x mb-3" style="opacity: 0.3;"></i>
+                </div>
+            </div>
+
+            <div class="mt-auto">
+                <hr>
+                <div class="d-flex justify-content-between mb-3">
+                    <strong>Total: </strong>
+                    <strong id="totalCarrito">$0</strong>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button class="btn botones" onclick="vaciarCarrito()">Vaciar Carrito</button>
+                    <button class="btn botones" onclick="procederPago()">Proceder al Pago</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
